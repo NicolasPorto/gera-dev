@@ -786,3 +786,18 @@ input[type="range"]:focus {
   background: rgba(106, 13, 173, 0.05);
 }
 
+
+/* ── "Pague um café" ─────────────────────────────────────────── */
+.support-callout {
+  border: 1px solid rgba(255, 107, 53, 0.25);
+  background: rgba(255, 107, 53, 0.06);
+}
+
+.support-modal {
+  background-color: var(--color-background-default);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+}
+
+[data-theme="white"] .support-modal {
+  border-color: rgba(106, 13, 173, 0.2);
+}

@@ -11,7 +11,7 @@ import { RelatedTools } from "./components/RelatedTools";
 import { Seo } from "./components/Seo";
 import { Toaster } from "./components/Toaster";
 import { ErrorBoundary } from "./components/ErrorBoundary";
-import AdBanner from "./components/AdBanner";
+import { SupportHost, SupportLink, SupportCallout } from "./components/SupportButton";
 import { useState, useEffect, useCallback, Suspense } from "react";
 import { Menu, X, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -126,8 +126,8 @@ function App() {
               </Suspense>
             </ErrorBoundary>
             {tool && <RelatedTools tool={tool} />}
+            {tool && <SupportCallout />}
             {tool && <ToolAbout toolId={tool.id} />}
-            {tool && <AdBanner key={location.pathname} />}
           </div>
         </main>
 
@@ -138,9 +138,15 @@ function App() {
 
       <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} />
       <Toaster />
+      <SupportHost />
     </div>
   );
 }
+
+const LAUNCH_YEAR = 2025;
+const CURRENT_YEAR = new Date().getFullYear();
+const COPYRIGHT_YEARS =
+  CURRENT_YEAR > LAUNCH_YEAR ? `${LAUNCH_YEAR}–${CURRENT_YEAR}` : `${LAUNCH_YEAR}`;
 
 export function SiteFooter() {
   const { t } = useTranslation();
@@ -159,24 +165,28 @@ export function SiteFooter() {
         <Link to={to(PAGE_PATHS.privacy)} className="hover:opacity-100 hover:underline transition-opacity">
           {t("PoliticaPrivacidade")}
         </Link>
+        <span aria-hidden>·</span>
+        <SupportLink />
       </nav>
       <div className="text-gray-400 text-footer opacity-70 hover:opacity-100 transition-opacity duration-300">
         <span className="text-[10px] sm:text-xs font-light">
-          2025 © {t("DesenvolvidoPor")}
+          {/* HTML pré-renderizado no build pode ser de outro ano: sem aviso de hidratação. */}
+          <span suppressHydrationWarning>© {COPYRIGHT_YEARS}</span>{" "}
+          {t("DesenvolvidoPor")}{" "}
           <a
             href="https://github.com/NicolasPorto"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[10px] sm:text-xs font-medium hover:underline mx-1 transition-all"
+            className="text-[10px] sm:text-xs font-medium hover:underline transition-all"
           >
             Nicolas Porto
-          </a>
-          {t("e")}
+          </a>{" "}
+          {t("e")}{" "}
           <a
             href="https://github.com/LuisQuintino"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[10px] sm:text-xs font-medium hover:underline mx-1 transition-all"
+            className="text-[10px] sm:text-xs font-medium hover:underline transition-all"
           >
             Luis Venturini
           </a>
