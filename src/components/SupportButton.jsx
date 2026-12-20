@@ -32,6 +32,21 @@ export function SupportLink() {
   );
 }
 
+/** Destaque no topo da Home. */
+export function SupportPill() {
+  const { t } = useTranslation();
+  return (
+    <button
+      type="button"
+      onClick={() => openSupport("home")}
+      className="support-pill inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium cursor-pointer"
+    >
+      <Coffee size={16} aria-hidden />
+      {t("ApoioPill")}
+    </button>
+  );
+}
+
 /** Chamada no fim de cada ferramenta. */
 export function SupportCallout() {
   const { t } = useTranslation();

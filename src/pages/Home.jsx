@@ -12,6 +12,7 @@ import {
 } from "../config/tools";
 import { useToolPrefs } from "../hooks/useToolPrefs";
 import { ToolGrid } from "../components/ToolCard";
+import { SupportPill } from "../components/SupportButton";
 import { SiteFooter } from "../App";
 
 function Section({ icon, title, tools, id }) {
@@ -54,9 +55,12 @@ function Home() {
         <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-default mb-4">
           {t("HomeTitulo")}
         </h1>
-        <p className="text-default opacity-70 leading-relaxed max-w-2xl mx-auto">
-          {t("Sobre")}
+        <p className="text-default opacity-70 leading-relaxed max-w-xl mx-auto">
+          {t("HomeSubtitulo")}
         </p>
+        <div className="mt-5">
+          <SupportPill />
+        </div>
       </div>
 
       {/* Busca */}
@@ -86,7 +90,7 @@ function Home() {
       <div
         role="tablist"
         aria-label={t("Categorias")}
-        className="w-full max-w-6xl flex gap-2 overflow-x-auto custom-scrollbar pb-2 mb-6 sm:flex-wrap sm:justify-center"
+        className="chip-row w-full max-w-6xl flex gap-2 overflow-x-auto p-1 mb-5 sm:flex-wrap sm:justify-center"
       >
         {[{ id: "all", labelKey: "Todas" }, ...CATEGORIES].map((c) => {
           const Icon = c.icon;

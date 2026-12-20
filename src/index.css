@@ -801,3 +801,45 @@ input[type="range"]:focus {
 [data-theme="white"] .support-modal {
   border-color: rgba(106, 13, 173, 0.2);
 }
+
+.support-pill {
+  color: #fdba74;
+  border: 1px solid rgba(255, 107, 53, 0.45);
+  background: rgba(255, 107, 53, 0.1);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.support-pill:hover {
+  background: rgba(255, 107, 53, 0.2);
+  border-color: rgba(255, 107, 53, 0.8);
+  transform: translateY(-1px);
+}
+
+.support-pill:focus-visible {
+  outline: 2px solid #ff6b35;
+  outline-offset: 2px;
+}
+
+[data-theme="white"] .support-pill {
+  color: #c2410c;
+  border-color: rgba(194, 65, 12, 0.35);
+  background: rgba(255, 107, 53, 0.08);
+}
+
+/* Faixa de chips: rola com o dedo no celular, sem barra de rolagem visível;
+   o esmaecimento nas bordas indica que há mais chips para o lado. */
+.chip-row {
+  scrollbar-width: none;
+}
+
+.chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .chip-row {
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+    padding-right: 2rem;
+  }
+}
